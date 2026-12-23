@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<script>
+			(() => {
+				try {
+					const root = document.documentElement;
+					let saved = {};
+					try {
+						saved = JSON.parse(localStorage.getItem('wor-appearance') || '{}') || {};
+					} catch {}
+					const mode = saved.mode || localStorage.getItem('wor-theme') || 'system';
+					const dark =
+						mode === 'dark' ||
+						(mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+					const highContrast =
+						saved.contrast === 'always' ||
+						(saved.contrast !== 'never' &&
+							window.matchMedia('(prefers-contrast: more)').matches);
+					root.classList.toggle('dark', dark);
+					root.dataset.theme = mode;
+					root.dataset.themePreset = saved.preset || 'default';
+					root.dataset.contrast = highContrast ? 'high' : 'normal';
+					root.dataset.themeColor = 'custom';
+					try {
+						const vars = JSON.parse(localStorage.getItem('wor-appearance-vars') || '{}') || {};
+						for (const [key, value] of Object.entries(vars)) {
+							if (typeof value === 'string') root.style.setProperty(key, value);
+						}
+					} catch {}
+				} catch {}
+			})();
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

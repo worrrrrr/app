@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent-soft: var(--accent-soft);
+	--color-accent-soft-foreground: var(--accent-soft-foreground);
+}
+
+:root {
+	color-scheme: light;
+	--app-bg: #ffffff;
+	--app-surface: #ffffff;
+	--app-fg: #18181b;
+	--app-font-scale: 1;
+	--code-font-size: 12px;
+	--accent: #18181b;
+	--accent-hover: #3f3f46;
+	--accent-foreground: #ffffff;
+	--accent-soft: #f4f4f5;
+	--accent-soft-foreground: #18181b;
+}
+
+.dark {
+	color-scheme: dark;
+	--app-bg: #09090b;
+	--app-surface: #18181b;
+	--app-fg: #fafafa;
+	--accent: #f4f4f5;
+	--accent-hover: #d4d4d8;
+	--accent-foreground: #18181b;
+	--accent-soft: #27272a;
+	--accent-soft-foreground: #fafafa;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+html {
+	font-size: calc(16px * var(--app-font-scale, 1));
+}
+
+body {
+	background-color: var(--app-bg);
+	background-image: var(--app-bg-image, none);
+	background-position: center;
+	background-size: cover;
+	background-attachment: fixed;
+}
+
+.app-shell {
+	background-color: var(--app-bg);
+	background-image: var(--app-bg-image, none);
+	background-position: center;
+	background-size: cover;
+	background-attachment: fixed;
+}
+
+body {
+	margin: 0;
+	color: var(--app-fg);
+	font-family:
+		ui-sans-serif,
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		'Noto Sans Thai',
+		sans-serif;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+	-webkit-tap-highlight-color: transparent;
+}
+
+.markdown-preview {
+	font-size: 0.8125rem;
+	line-height: 1.7;
+	color: var(--color-zinc-700);
+}
+
+.dark .markdown-preview {
+	color: var(--color-zinc-200);
+}
+
+.markdown-preview > :first-child {
+	margin-top: 0;
+}
+
+.markdown-preview > :last-child {
+	margin-bottom: 0;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+	margin: 1.25em 0 0.5em;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--color-zinc-900);
+}
+
+.dark .markdown-preview h1,
+.dark .markdown-preview h2,
+.dark .markdown-preview h3,
+.dark .markdown-preview h4,
+.dark .markdown-preview h5,
+.dark .markdown-preview h6 {
+	color: var(--color-zinc-50);
+}
+
+.markdown-preview h1 {
+	font-size: 1.5rem;
+}
+
+.markdown-preview h2 {
+	font-size: 1.25rem;
+}
+
+.markdown-preview h3 {
+	font-size: 1.05rem;
+}
+
+.markdown-preview p {
+	margin: 0.65em 0;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+	margin: 0.65em 0;
+	padding-left: 1.4em;
+}
+
+.markdown-preview ul {
+	list-style: disc;
+}
+
+.markdown-preview ol {
+	list-style: decimal;
+}
+
+.markdown-preview li {
+	margin: 0.2em 0;
+}
+
+.markdown-preview blockquote {
+	margin: 0.75em 0;
+	border-left: 3px solid var(--color-zinc-300);
+	padding-left: 0.85em;
+	color: var(--color-zinc-500);
+}
+
+.dark .markdown-preview blockquote {
+	border-color: var(--color-zinc-700);
+	color: var(--color-zinc-400);
+}
+
+.markdown-preview code {
+	border-radius: 0.3rem;
+	background: var(--color-zinc-100);
+	padding: 0.15em 0.35em;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: var(--code-font-size, 12px);
+}
+
+.dark .markdown-preview code {
+	background: var(--color-zinc-800);
+}
+
+.markdown-preview pre {
+	margin: 0.75em 0;
+	overflow: auto;
+	border-radius: 0.65rem;
+	background: var(--color-zinc-900);
+	padding: 0.85em 1em;
+	color: var(--color-zinc-100);
+	font-size: var(--code-font-size, 12px);
+}
+
+.markdown-preview pre code {
+	background: transparent;
+	padding: 0;
+	color: inherit;
+}
+
+.markdown-preview a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+
+
+.markdown-preview hr {
+	margin: 1.1em 0;
+	border: 0;
+	border-top: 1px solid var(--color-zinc-200);
+}
+
+.dark .markdown-preview hr {
+	border-color: var(--color-zinc-800);
+}
